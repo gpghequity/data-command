@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= typeof title !== 'undefined' ? title : 'Data Command' %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="page-<%= page %>">
+
+<% if (page !== 'login') { %>
+  <nav class="topnav">
+    <div class="topnav-inner">
+      <a class="brand" href="<%= isLoggedIn ? '/dashboard' : '/pricing' %>">
+        <span class="dc-badge dc-badge-sm">DC</span>
+        <span class="brand-text"><%= appName %></span>
+      </a>
+      <div class="nav-links">
+        <% if (isLoggedIn) { %>
+          <% if (isAdmin) { %>
+            <a href="/admin-dashboard" class="<%= currentPath === '/admin-dashboard' ? 'active' : '' %>">Admin</a>
+          <% } %>
+          <a href="/dashboard"  class="<%= currentPath === '/dashboard' ? 'active' : '' %>">Dashboard</a>
+          <a href="/lists"      class="<%= currentPath.startsWith('/lists') ? 'active' : '' %>">Lists</a>
+          <a href="/pricing"    class="<%= currentPath === '/pricing' ? 'active' : '' %>">Pricing</a>
+          <a href="/about"      class="<%= currentPath === '/about' ? 'active' : '' %>">About</a>
+          <span class="role-badge role-<%= user.tier.toLowerCase().replace(/\s+/g,'-') %>"><%= user.tier %></span>
+          <a href="/logout" class="nav-logout">Logout</a>
+        <% } else { %>
+          <a href="/pricing" class="<%= currentPath === '/pricing' ? 'active' : '' %>">Pricing</a>
+          <a href="/about"   class="<%= currentPath === '/about' ? 'active' : '' %>">About</a>
+          <a href="/login"   class="nav-link">Login</a>
+          <a href="/signup"  class="btn btn-primary btn-sm">Sign Up Free</a>
+        <% } %>
+      </div>
+    </div>
+  </nav>
+<% } %>
+
+<main class="main">
+  <%- include(page, typeof locals === 'object' ? locals : {}) %>
+</main>
+
+<footer class="site-footer">
+  &copy; 2026 Projects with a Purpose LLC &nbsp;|&nbsp; <%= appName %> <%= version %> &nbsp;|&nbsp; Last updated: <%= lastUpdated %>
+</footer>
+
+<% if (page === 'dashboard') { %><script src="/js/dashboard.js"></script><% } %>
+<% if (page === 'lookup') { %><script src="/js/lookup.js"></script><% } %>
+<% if (page === 'signup' || page === 'pricing') { %><script src="/js/notify.js"></script><% } %>
+
+</body>
+</html>

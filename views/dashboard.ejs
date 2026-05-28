@@ -1,0 +1,160 @@
+<section class="dash-hero">
+  <div>
+    <h1 class="h1">Welcome back, <%= user.username %></h1>
+    <div class="sub">The real estate data platform. Skip trace, pull records, unmask LLCs, build targeted lists.</div>
+  </div>
+  <div class="credits-display">
+    <div class="credits-num"><%= user.tier === 'ADMIN' ? '∞' : user.credits %></div>
+    <div class="credits-label"><%= user.tier === 'ADMIN' ? 'Unlimited lookups' : 'Lookups remaining' %></div>
+  </div>
+</section>
+
+<section class="stats-row stats-3">
+  <% stats.forEach(stat => { %>
+    <div class="stat-card">
+      <div class="stat-value"><%= stat.value %></div>
+      <div class="stat-label"><%= stat.label %></div>
+    </div>
+  <% }); %>
+</section>
+
+<section class="section-heading">
+  <h2 class="h2">Live Products</h2>
+  <div class="sub">Eight data sources wired. Click Run Lookup to start.</div>
+</section>
+
+<section class="product-grid">
+  <% live.forEach(p => { %>
+    <article class="product-card<%= p.premium ? ' product-card-premium' : '' %>">
+      <div class="product-head">
+        <span class="product-icon"><%= p.icon %></span>
+        <span class="badge badge-green">LIVE</span>
+      </div>
+      <h3 class="product-name"><%= p.name %></h3>
+      <div class="product-short"><%= p.short %></div>
+      <p class="product-desc"><%= p.description %></p>
+      <div class="product-foot">
+        <span class="product-cost"><%= p.cost %> credit<%= p.cost > 1 ? 's' : '' %></span>
+        <a href="/lookup/<%= p.id %>" class="btn <%= p.premium ? 'btn-primary' : 'btn-ghost' %> btn-sm">Run Lookup</a>
+      </div>
+    </article>
+  <% }); %>
+</section>
+
+<section class="section-heading" style="margin-top:48px;">
+  <h2 class="h2">Coming Soon</h2>
+  <div class="sub">18+ more products rolling out through 2026. Click Notify Me to be first in line.</div>
+</section>
+
+<section class="product-grid">
+  <% coming.forEach(p => { %>
+    <article class="product-card product-card-soon">
+      <div class="product-head">
+        <span class="product-icon"><%= p.icon %></span>
+        <span class="badge badge-orange">COMING <%= p.eta %></span>
+      </div>
+      <h3 class="product-name"><%= p.name %></h3>
+      <p class="product-desc"><%= p.description %></p>
+      <div class="product-foot">
+        <button type="button" class="btn btn-ghost btn-sm notify-btn" data-product-id="<%= p.id %>" data-product-name="<%= p.name %>">Notify Me</button>
+      </div>
+    </article>
+  <% }); %>
+</section>
+
+<!-- NEW SECTION — Wholesale Toolkit -->
+<section class="section-heading" style="margin-top:48px;">
+  <h2 class="h2 wholesale-heading">Wholesale Toolkit</h2>
+  <div class="sub">Five wholesale-specific tools launching next — cash buyer CRM, disposition dashboard, marketing templates, assignment tracking, JV network.</div>
+</section>
+
+<section class="product-grid">
+  <% wholesale.forEach(p => { %>
+    <article class="product-card product-card-wholesale">
+      <div class="product-head">
+        <span class="product-icon"><%= p.icon %></span>
+        <span class="badge badge-blue">COMING <%= p.eta %></span>
+      </div>
+      <h3 class="product-name"><%= p.name %></h3>
+      <p class="product-desc"><%= p.description %></p>
+      <div class="product-foot">
+        <button type="button" class="btn btn-ghost btn-sm notify-btn" data-product-id="<%= p.id %>" data-product-name="<%= p.name %>">Notify Me</button>
+      </div>
+    </article>
+  <% }); %>
+</section>
+
+<!-- Other PwP Products cross-sell — expanded per updated brief -->
+<section class="pwp-panel">
+  <h2 class="h2">Other Projects with a Purpose Tools</h2>
+  <div class="sub">Part of the PwP platform. Six products today, seven by Q2 2026.</div>
+  <div class="pwp-grid-6">
+    <% pwpFamily.forEach(app => { %>
+      <a href="<%= app.href %>" target="_blank" class="pwp-card">
+        <span class="pwp-badge"><%= app.badge %></span>
+        <div class="pwp-body">
+          <div class="pwp-name"><%= app.name %></div>
+          <div class="pwp-tag"><%= app.tag %></div>
+        </div>
+        <span class="pwp-link">Open →</span>
+      </a>
+    <% }); %>
+
+    <!-- Marketing Command — Coming Soon, gold border -->
+    <div class="pwp-card pwp-card-soon">
+      <span class="pwp-badge pwp-badge-gold"><%= marketingCommand.badge %></span>
+      <div class="pwp-body">
+        <div class="pwp-name"><%= marketingCommand.name %></div>
+        <div class="pwp-tag"><%= marketingCommand.tag %></div>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" id="mc-notify-btn">Notify Me</button>
+      <div class="pwp-eta">Coming <%= marketingCommand.eta %></div>
+    </div>
+  </div>
+</section>
+
+<!-- Marketing Command Notify Me modal -->
+<div class="modal" id="mc-modal" aria-hidden="true">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 class="h2">Notify me when Marketing Command launches</h2>
+      <button type="button" class="modal-close" data-close-modal aria-label="Close">&times;</button>
+    </div>
+    <form id="mc-notify-form" class="modal-body">
+      <div class="sub" style="margin-bottom:10px;"><%= marketingCommand.tag %> Coming <%= marketingCommand.eta %>.</div>
+      <label for="mc-email">Email</label>
+      <input type="email" id="mc-email" name="email" required autofocus />
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-close-modal>Cancel</button>
+        <button type="submit" class="btn btn-primary">Notify Me</button>
+      </div>
+      <div class="notify-success" id="mc-success" hidden>
+        ✓ You're on the list. We'll email <span id="mc-success-email"></span> the moment Marketing Command is live.
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- NOTIFY ME MODAL -->
+<div class="modal" id="notify-modal" aria-hidden="true">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 class="h2">Notify me about <span id="notify-product-name">this product</span></h2>
+      <button type="button" class="modal-close" data-close-modal aria-label="Close">&times;</button>
+    </div>
+    <form id="notify-form" class="modal-body">
+      <input type="hidden" name="product_id" id="notify-product-id" />
+      <label for="notify-email">Email</label>
+      <input type="email" name="email" id="notify-email" required autofocus />
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-close-modal>Cancel</button>
+        <button type="submit" class="btn btn-primary">Notify Me</button>
+      </div>
+      <div class="notify-success" id="notify-success" hidden>
+        ✓ You're on the list. We'll email <span id="notify-success-email"></span> when this product launches.
+      </div>
+    </form>
+  </div>
+</div>

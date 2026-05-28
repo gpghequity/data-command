@@ -1,0 +1,94 @@
+<section class="page-header">
+  <a class="back-link" href="/dashboard">← Back to Dashboard</a>
+  <div class="lookup-head">
+    <span class="product-icon lg"><%= product.icon %></span>
+    <div>
+      <h1 class="h1"><%= product.name %></h1>
+      <div class="sub"><%= product.description %></div>
+    </div>
+    <div class="lookup-cost">
+      <div class="cost-num"><%= product.cost %></div>
+      <div class="cost-label">credit<%= product.cost > 1 ? 's' : '' %></div>
+    </div>
+  </div>
+</section>
+
+<section class="lookup-grid">
+  <!-- LEFT — FORM -->
+  <div class="card">
+    <h2 class="h2">Inputs</h2>
+    <form id="lookup-form" data-type="<%= product.id %>" data-cost="<%= product.cost %>" data-api="<%= product.api %>">
+
+      <% if (product.inputs.includes('first_name')) { %>
+        <div class="grid-2">
+          <div><label for="first_name">First Name</label><input type="text" name="first_name" id="first_name" /></div>
+          <div><label for="last_name">Last Name</label><input type="text" name="last_name" id="last_name" /></div>
+        </div>
+      <% } %>
+
+      <% if (product.inputs.includes('entity_name')) { %>
+        <label for="entity_name">Entity Name *</label>
+        <input type="text" name="entity_name" id="entity_name" required placeholder="Acme Holdings LLC" />
+      <% } %>
+
+      <% if (product.inputs.includes('property_address') || product.inputs.includes('facility_address')) { %>
+        <% const addrField = product.inputs.includes('facility_address') ? 'facility_address' : 'property_address'; %>
+        <label for="<%= addrField %>">Property Address *</label>
+        <input type="text" name="<%= addrField %>" id="<%= addrField %>" required placeholder="123 Main St, City ST 12345" />
+      <% } %>
+
+      <% if (product.inputs.includes('address')) { %>
+        <label for="address">Address (optional)</label>
+        <input type="text" name="address" id="address" />
+      <% } %>
+
+      <% if (product.inputs.includes('city')) { %>
+        <div class="grid-3">
+          <div><label for="city">City</label><input type="text" name="city" id="city" /></div>
+          <div><label for="state">State</label><input type="text" name="state" id="state" maxlength="2" /></div>
+          <div><label for="zip">Zip</label><input type="text" name="zip" id="zip" /></div>
+        </div>
+      <% } %>
+
+      <% if (product.inputs.includes('state') && !product.inputs.includes('city')) { %>
+        <label for="state">State of Formation</label>
+        <input type="text" name="state" id="state" maxlength="2" placeholder="PA" />
+      <% } %>
+
+      <% if (product.premium) { %>
+        <div class="premium-warning">
+          This is a premium lookup — it will use <strong><%= product.cost %> credits</strong> to chain property records, AVM, rent estimate, comps, skip trace, LLC unmask, and a Claude-synthesized report.
+        </div>
+      <% } %>
+
+      <button type="submit" class="btn btn-primary btn-block" id="run-btn">
+        <%= product.premium ? 'Run Full Stack Pull' : 'Run Search' %>
+      </button>
+    </form>
+  </div>
+
+  <!-- RIGHT — RESULT -->
+  <div class="card result-card" id="result-card">
+    <div class="result-empty" id="result-empty">
+      <div class="empty-icon">◌</div>
+      <div>Run a search to see results</div>
+    </div>
+
+    <div class="result-loading" id="result-loading" hidden>
+      <div class="spinner"></div>
+      <div>
+        <div>Pulling data…</div>
+        <div class="sub">this may take 5-30 seconds</div>
+      </div>
+    </div>
+
+    <div class="result-body" id="result-body" hidden>
+      <div id="result-output"></div>
+      <div class="result-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="save-list">Save to List</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="export-csv">Export CSV</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="run-again">Run Another</button>
+      </div>
+    </div>
+  </div>
+</section>

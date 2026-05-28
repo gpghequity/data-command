@@ -1,0 +1,43 @@
+<%
+const records = list.records || [];
+const keys = records.length ? Array.from(records.reduce((s, r) => { Object.keys(r||{}).forEach(k => s.add(k)); return s; }, new Set())) : [];
+%>
+
+<section class="page-header">
+  <a class="back-link" href="/lists">← Back to Lists</a>
+  <h1 class="h1"><%= list.name %></h1>
+  <div class="sub"><%= records.length %> records · source: <%= list.source %> · updated <%= list.updatedAt.slice(0, 10) %></div>
+</section>
+
+<div style="margin-bottom:16px;">
+  <a class="btn btn-primary" href="/lists/<%= list.id %>/export">Export CSV</a>
+  <form action="/lists/<%= list.id %>/delete" method="POST" style="display:inline;" onsubmit="return confirm('Delete this list?');">
+    <button type="submit" class="btn btn-ghost delete-btn">Delete List</button>
+  </form>
+</div>
+
+<% if (records.length === 0) { %>
+  <div class="empty-state card">No records yet in this list. Run a lookup and click "Save to List" to populate.</div>
+<% } else { %>
+  <div class="card table-card">
+    <div class="table-wrap">
+      <table class="dc-table">
+        <thead>
+          <tr>
+            <% keys.forEach(k => { %><th><%= k.replace(/_/g,' ') %></th><% }); %>
+          </tr>
+        </thead>
+        <tbody>
+          <% records.slice(0, 200).forEach(r => { %>
+            <tr>
+              <% keys.forEach(k => { %><td><%= r[k] != null ? (typeof r[k] === 'object' ? JSON.stringify(r[k]) : r[k]) : '' %></td><% }); %>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+    <% if (records.length > 200) { %>
+      <div class="sub" style="padding:12px;text-align:center;">Showing first 200 rows. Export CSV for full set.</div>
+    <% } %>
+  </div>
+<% } %>

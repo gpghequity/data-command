@@ -1,0 +1,70 @@
+<section class="page-header">
+  <h1 class="h1">Admin Dashboard</h1>
+  <div class="sub">Subscribers, revenue, and the Notify Me pipeline that tells us what to build next.</div>
+</section>
+
+<section class="stats-row stats-4">
+  <% stats.forEach(stat => { %>
+    <div class="stat-card">
+      <div class="stat-value"><%= stat.value %></div>
+      <div class="stat-label"><%= stat.label %></div>
+    </div>
+  <% }); %>
+</section>
+
+<div class="dash-grid">
+  <section class="card table-card">
+    <h2 class="h2">Subscribers</h2>
+    <div class="table-wrap">
+      <table class="dc-table">
+        <thead>
+          <tr><th>Username</th><th>Tier</th><th>Joined</th><th>Lookups MTD</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <% subscribers.forEach(s => { %>
+            <tr>
+              <td><strong><%= s.username %></strong></td>
+              <td><span class="role-badge role-<%= s.tier.toLowerCase().replace(/\s+/g,'-') %>"><%= s.tier %></span></td>
+              <td><%= s.joined %></td>
+              <td><%= s.lookupsMtd %></td>
+              <td>
+                <% if (s.status === 'Active') { %><span class="status-dot status-green"></span><%= s.status %>
+                <% } else { %><span class="status-dot status-yellow"></span><%= s.status %><% } %>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <aside class="card">
+    <h2 class="h2">Notify Me Pipeline</h2>
+    <div class="sub">Top 5 Coming Soon products by signup count. Prioritize v2 accordingly.</div>
+    <ul class="side-list" style="margin-top:14px;">
+      <% topNotify.forEach(n => { %>
+        <li>
+          <div class="side-name"><%= n.product %></div>
+          <div class="side-note"><strong><%= n.count %></strong> signups</div>
+        </li>
+      <% }); %>
+    </ul>
+  </aside>
+</div>
+
+<section class="pwp-panel" style="margin-top:32px;">
+  <h2 class="h2">Other Projects with a Purpose Products</h2>
+  <div class="sub">Cross-sell opportunities for subscribers.</div>
+  <div class="pwp-row">
+    <% pwpFamily.forEach(app => { %>
+      <a href="<%= app.href %>" target="_blank" class="pwp-card">
+        <span class="pwp-badge"><%= app.badge %></span>
+        <div>
+          <div class="pwp-name"><%= app.name %></div>
+          <div class="pwp-tag"><%= app.tag %></div>
+        </div>
+        <span class="pwp-link">→</span>
+      </a>
+    <% }); %>
+  </div>
+</section>

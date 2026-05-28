@@ -1,0 +1,38 @@
+<section class="page-header">
+  <h1 class="h1">Lists</h1>
+  <div class="sub">Saved lookup results. Build once, reuse for outreach forever.</div>
+</section>
+
+<section style="margin-bottom:20px;">
+  <form action="/lists/new" method="POST" style="display:flex;gap:10px;align-items:end;">
+    <div style="flex:1;">
+      <label for="new-list-name">New list name</label>
+      <input type="text" name="name" id="new-list-name" placeholder="e.g. PA Probate Q2 2026" required />
+    </div>
+    <button type="submit" class="btn btn-primary">+ New List</button>
+  </form>
+</section>
+
+<% if (!lists || lists.length === 0) { %>
+  <div class="empty-state card">No lists yet. Run a lookup and save the result to start building.</div>
+<% } else { %>
+  <div class="lists-grid">
+    <% lists.forEach(l => { %>
+      <article class="card list-card">
+        <div class="list-card-head">
+          <h3 class="h3"><%= l.name %></h3>
+          <span class="badge badge-gray"><%= l.source %></span>
+        </div>
+        <div class="list-count"><%= l.records.length %> records</div>
+        <div class="sub">Updated <%= l.updatedAt.slice(0, 10) %></div>
+        <div class="list-actions">
+          <a class="btn btn-primary btn-sm" href="/lists/<%= l.id %>">View</a>
+          <a class="btn btn-ghost btn-sm" href="/lists/<%= l.id %>/export">Export CSV</a>
+          <form action="/lists/<%= l.id %>/delete" method="POST" style="display:inline;" onsubmit="return confirm('Delete this list?');">
+            <button type="submit" class="btn btn-ghost btn-sm delete-btn">Delete</button>
+          </form>
+        </div>
+      </article>
+    <% }); %>
+  </div>
+<% } %>
