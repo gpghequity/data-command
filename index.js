@@ -37,11 +37,11 @@ app.use(session({
 
 // Cross-sell links to other PwP apps (expanded per updated brief)
 const PWP_FAMILY = [
-  { name: 'REI Homepage',        tag: 'Deal analysis and submission tool',                href: 'https://rei-homepage.up.railway.app', badge: 'RH' },
-  { name: 'Transaction Command', tag: 'Transaction compliance and document review',       href: 'http://localhost:3003',               badge: 'TC' },
-  { name: 'Agent Command',       tag: 'Agent onboarding, training, brokerage operations', href: 'http://localhost:3004',               badge: 'AC' },
-  { name: 'Lender Command',      tag: 'Private lending intake and AI underwriting',       href: 'http://localhost:3005',               badge: 'LC' },
-  { name: 'Broker Command',      tag: 'Brokerage executive operating system',             href: 'http://localhost:3007',               badge: 'BC' }
+  { name: 'REI Homepage',        tag: 'Deal analysis and submission tool',                href: 'https://gorilla-ai-production.up.railway.app',                   badge: 'RH' },
+  { name: 'Transaction Command', tag: 'Transaction compliance and document review',       href: 'https://transaction-command-production.up.railway.app',          badge: 'TC' },
+  { name: 'Agent Command',       tag: 'Agent onboarding, training, brokerage operations', href: 'https://agent-command-production.up.railway.app',                badge: 'AC' },
+  { name: 'Lender Command',      tag: 'Private lending intake and AI underwriting',       href: 'https://lender-command-production.up.railway.app',               badge: 'LC' },
+  { name: 'Broker Command',      tag: 'Brokerage executive operating system',             href: 'https://broker-command-production.up.railway.app',               badge: 'BC' }
 ];
 const MARKETING_COMMAND = {
   name: 'Marketing Command',
